@@ -15,6 +15,7 @@ Create documentation in the ~/Documents/tech-docs Obsidian vault following its c
 digraph doc_flow {
     rankdir=TB;
     "Request to document" [shape=doublecircle];
+    "Bootstrap vault if needed" [shape=box];
     "Read CLAUDE.md guidelines" [shape=box];
     "Determine doc type" [shape=diamond];
     "Use cheatsheet template" [shape=box];
@@ -24,7 +25,8 @@ digraph doc_flow {
     "Add wikilinks" [shape=box];
     "Commit changes" [shape=doublecircle];
 
-    "Request to document" -> "Read CLAUDE.md guidelines";
+    "Request to document" -> "Bootstrap vault if needed";
+    "Bootstrap vault if needed" -> "Read CLAUDE.md guidelines";
     "Read CLAUDE.md guidelines" -> "Determine doc type";
     "Determine doc type" -> "Use cheatsheet template" [label="quick ref"];
     "Determine doc type" -> "Use guide template" [label="how-to"];
@@ -37,10 +39,35 @@ digraph doc_flow {
 }
 ```
 
+## Bootstrap (run once per machine)
+
+Before writing, verify the tech-docs vault exists and has the required structure. If anything is missing, create it:
+
+```
+~/Documents/tech-docs/
+├── 00-inbox/
+├── 01-cheatsheets/
+├── 02-guides/
+├── 03-reports/
+├── 04-projects/
+├── 05-references/
+└── templates/
+    ├── cheatsheet.md
+    ├── guide.md
+    └── report.md
+```
+
+1. Check if `~/Documents/tech-docs/` exists. If not, create it and initialize a git repo.
+2. Create any missing folders from the structure above.
+3. Check if `~/Documents/tech-docs/templates/` has all three templates. For any missing template, copy it from **this skill's** `templates/` directory (located alongside this SKILL.md file).
+4. Check if `~/Documents/tech-docs/CLAUDE.md` exists. If not, create it with the vault guidelines (folder structure, naming conventions, content style, templates reference, and git workflow as documented in this skill).
+
+Skip bootstrap steps for anything that already exists — never overwrite existing files.
+
 ## Before Writing
 
 1. **Read guidelines:** `~/Documents/tech-docs/CLAUDE.md`
-2. **Read the appropriate template** from `templates/`
+2. **Read the appropriate template** from `~/Documents/tech-docs/templates/`
 3. **Check existing docs** for cross-reference opportunities
 
 ## Document Types
