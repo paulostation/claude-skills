@@ -12,6 +12,7 @@ git clone git@github.com:pauloromeira/claude-skills.git ~/.local/share/claude-sk
 
 # Symlink skills
 ln -s ~/.local/share/claude-skills-repo/documenting ~/.claude/skills/documenting
+ln -s ~/.local/share/claude-skills-repo/tmux-helper ~/.claude/skills/tmux-helper
 ```
 
 ### Ansible
@@ -23,6 +24,7 @@ See the Ansible role in your ansible-playbooks repo for declarative deployment.
 | Skill | Description |
 |-------|-------------|
 | `documenting` | Create documentation in tech-docs Obsidian vault |
+| `tmux-helper` | Run commands through tmux for transparency and interactive prompt handling |
 
 ## Structure
 
