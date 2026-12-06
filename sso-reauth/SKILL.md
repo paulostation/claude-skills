@@ -49,7 +49,7 @@ aws sso login --profile <p> --use-device-code --no-browser
 Poll the pane until the prefilled link appears (a few seconds):
 
 ```bash
-tmux capture-pane -t claude-sso-reauth -p -S - | grep -oE 'https://\S+user_code=\S+' | tail -1
+tmux capture-pane -t claude-sso-reauth -pJ -S - | grep -oE 'https://\S+user_code=\S+' | tail -1
 ```
 
 `-J` joins wrapped lines: the pane wraps the long link, and without it the grep finds nothing.
